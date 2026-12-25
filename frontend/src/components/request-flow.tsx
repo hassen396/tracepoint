@@ -1,7 +1,4 @@
-export type FlowStage = {
-  name: string;
-  detail: string;
-};
+import type { FlowStage } from "@/content/projects";
 
 const requestStages: readonly FlowStage[] = [
   { name: "Request", detail: "Validate input" },

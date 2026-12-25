@@ -1,4 +1,7 @@
-import type { FlowStage } from "@/components/request-flow";
+export type FlowStage = {
+  name: string;
+  detail: string;
+};
 
 type DesignNote = {
   title: string;

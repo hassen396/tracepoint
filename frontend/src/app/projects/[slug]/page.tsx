@@ -39,6 +39,15 @@ export default async function ProjectPage({ params }: Props) {
             <h2 id="architecture">Architecture</h2>
             <p>{project.architecture.description}</p>
           </section>
+        </div>
+        <aside className="case-study-sidebar" aria-label="Architecture overview">
+          <RequestFlow caption="System flow" stages={project.architecture.stages} />
+          <section aria-labelledby="technical-focus">
+            <h2 id="technical-focus">Technical focus</h2>
+            <ul className="tag-list">{project.focus.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          </section>
+        </aside>
+        <div className="article-content">
           <section aria-labelledby="decisions">
             <h2 id="decisions">Technical decisions</h2>
             {project.decisions.map(({ title, detail }) => (
@@ -52,13 +61,6 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </section>
         </div>
-        <aside className="case-study-sidebar" aria-label="Architecture overview">
-          <RequestFlow caption="System flow" stages={project.architecture.stages} />
-          <section aria-labelledby="technical-focus">
-            <h2 id="technical-focus">Technical focus</h2>
-            <ul className="tag-list">{project.focus.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-          </section>
-        </aside>
       </div>
     </article>
   );
