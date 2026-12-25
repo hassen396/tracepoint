@@ -6,6 +6,8 @@ import remarkGfm from "remark-gfm";
 import { PageIntro } from "@/components/page-intro";
 import { formatPostDate, getPublishedPosts } from "@/content/journal";
 import { pageMetadata } from "@/lib/metadata";
+import { contactApiConfig } from "@/lib/contact-api";
+import { JournalComments } from "../journal-comments";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -50,6 +52,7 @@ export default async function PostPage({ params }: Props) {
           {post.body}
         </Markdown>
       </div>
+      {contactApiConfig() && <JournalComments key={post.slug} slug={post.slug} />}
     </article>
   );
 }

@@ -23,7 +23,45 @@ export type Project = {
   challenges: readonly DesignNote[];
 };
 
+export const featuredProject: Project = {
+  slug: "contact-pipeline",
+  name: "Tracepoint contact pipeline",
+  category: "Implemented case study",
+  description: "A real contact workflow with a Go API, durable PostgreSQL storage, and private message review.",
+  focus: ["Next.js", "Go", "PostgreSQL"],
+  problem: "The portfolio needs a way to accept a message and confirm that it was actually saved. Visitors also need a clear way to retry after a network error, and the portfolio should still offer email when the form is unavailable.",
+  architecture: {
+    description: "A Next.js server action forwards the submitted form fields and a submission ID to a token-protected Gin API. The API applies its own validation, then stores the message through GORM. PostgreSQL holds the inbox and the application reports success after the write is confirmed.",
+    stages: [
+      { name: "Contact form", detail: "Submit through a server action" },
+      { name: "Go API", detail: "Validate and deduplicate" },
+      { name: "PostgreSQL", detail: "Store for private review" },
+    ],
+  },
+  decisions: [
+    {
+      title: "Keep credentials on the server",
+      detail: "Next.js attaches the shared token on the server. PostgreSQL access is reserved for private review, and the API exposes only message submission and operational endpoints.",
+    },
+    {
+      title: "Make the form optional",
+      detail: "Enable the form through frontend deployment configuration. The public email link stays available, so the rest of the portfolio can run independently of the API.",
+    },
+  ],
+  challenges: [
+    {
+      title: "A request times out after the database writes",
+      detail: "A retry with the same submission ID and fields returns the existing result. The database transaction keeps the replay check, rate limit, and write consistent when requests arrive together.",
+    },
+    {
+      title: "The database becomes unavailable",
+      detail: "The readiness check reports the dependency failure while the liveness check still reports that the API process responds. The form preserves the visitor’s text and reports that it could not confirm the save.",
+    },
+  ],
+};
+
 export const projects: readonly Project[] = [
+  featuredProject,
   {
     slug: "ledger-service",
     name: "Ledger service",

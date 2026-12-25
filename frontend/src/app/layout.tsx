@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="wrap header-inner">
             <Link href="/" className="wordmark">
               <Image src="/icon.svg" alt="" width={34} height={34} unoptimized />
-              {brand.name}
+              <span>{brand.name}</span>
             </Link>
             <SiteNav />
             <ThemeToggle />
@@ -39,7 +39,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="site-footer">
           <div className="wrap footer-inner">
             <span><strong>{brand.name}</strong><span className="footer-motto">{brand.motto}</span></span>
-            <a href={githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
+            <div className="footer-links">
+              <Link href="/contact">Contact</Link>
+              <a href={githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </footer>
       </body>

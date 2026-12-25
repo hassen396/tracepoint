@@ -9,7 +9,7 @@ type PageDetails = {
   index?: boolean;
 };
 
-type StaticPath = "/" | (typeof navigation)[number]["href"];
+type StaticPath = "/" | "/experience" | (typeof navigation)[number]["href"];
 
 export const staticPages: Readonly<Record<StaticPath, PageDetails>> = {
   "/": {
@@ -27,7 +27,7 @@ export const staticPages: Readonly<Record<StaticPath, PageDetails>> = {
   },
   "/projects": {
     title: "Backend projects",
-    description: "Explore two backend design case studies on ledger consistency and reliable webhook delivery.",
+    description: "Explore Tracepoint’s working contact pipeline and backend design studies on ledger consistency and webhook delivery.",
   },
   "/lab": {
     title: "Engineering Lab",

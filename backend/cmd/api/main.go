@@ -19,6 +19,7 @@ import (
 	"gorm.io/gorm/logger"
 	"tracepoint/backend/internal/contact"
 	"tracepoint/backend/internal/httpapi"
+	"tracepoint/backend/internal/owner"
 	"tracepoint/backend/migrations"
 )
 
@@ -78,12 +79,21 @@ func run(ctx context.Context) error {
 		return fmt.Errorf("prepare PostgreSQL schema: %w", err)
 	}
 
+	admin, err := owner.New(db, strings.TrimSpace(os.Getenv("ADMIN_USERNAME")), strings.TrimSpace(os.Getenv("ADMIN_PASSWORD_HASH")))
+	if err != nil {
+		return err
+	}
+
+	router := httpapi.New(pool.PingContext, contact.NewStore(db), token)
+	httpapi.RegisterAdmin(router, admin, token)
+	httpapi.RegisterJournal(router, admin, token)
+
 	listener, err := net.Listen("tcp", net.JoinHostPort("", strconv.Itoa(portNumber)))
 	if err != nil {
 		return fmt.Errorf("listen on port %d: %w", portNumber, err)
 	}
 	server := &http.Server{
-		Handler:           httpapi.New(pool.PingContext, contact.NewStore(db), token),
+		Handler:           router,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

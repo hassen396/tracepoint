@@ -1,0 +1,25 @@
+.admin-area { max-width: 58rem; margin-inline: auto; }
+.owner-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.owner-heading h1 { font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.055em; }
+.owner-login-card { max-width: 35rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+.owner-login-card .page-intro h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.owner-login, .owner-field { display: grid; gap: .85rem; }
+.owner-field { gap: .3rem; }
+.owner-field label { font-size: .9rem; font-weight: 750; }
+.owner-field input { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--page); }
+.owner-login .button { justify-self: start; }
+.owner-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.5rem 0; padding-block: .7rem; border-block: 1px solid var(--line); }
+.owner-tabs a { padding: .4rem .65rem; border-radius: .35rem; color: var(--muted); font-size: .9rem; font-weight: 750; }
+.owner-tabs a[aria-current], .owner-tabs a:hover { background: var(--soft); color: var(--ink); }
+.owner-list { display: grid; gap: .8rem; }
+.owner-card { min-width: 0; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); overflow-wrap: anywhere; }
+.owner-card-header, .owner-card-meta, .owner-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; }
+.owner-card-header { justify-content: space-between; }
+.owner-card h2 { font-size: 1.13rem; font-weight: 800; }
+.owner-card time, .owner-card-meta { font-size: .79rem; color: var(--muted); }
+.owner-badge { padding: .12rem .4rem; border-radius: .25rem; background: var(--soft); color: var(--accent); font-weight: 750; }
+.owner-message { margin: .85rem 0; white-space: pre-wrap; }
+.owner-actions { gap: .5rem; }
+.owner-actions button { min-height: 2.4rem; padding: .36rem .65rem; }
+.owner-notice { margin-block: .65rem; color: var(--muted); }
+.owner-pagination { justify-content: space-between; margin-top: 1rem; }

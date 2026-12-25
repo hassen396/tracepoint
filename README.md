@@ -44,7 +44,7 @@ After deploying, open `/robots.txt`, `/sitemap.xml`, and `/social-card.png` on t
 | `frontend/src/app` | Routes, metadata, theme styles, and favicon |
 | `frontend/src/components` | Shared UI and browser interactions |
 
-The Go backend in [`backend/`](backend/README.md) stores contact messages in PostgreSQL for private review. The Experience page can be filled in when the source content is ready.
+The Go backend in [`backend/`](backend/README.md) stores contact messages and Journal comments in PostgreSQL. The private owner dashboard at `/admin` provides the inbox and comment moderation. The Experience page can be filled in when the source content is ready.
 
 ## Write a Journal post
 

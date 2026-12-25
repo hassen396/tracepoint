@@ -23,8 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = projects.find((entry) => entry.slug === slug);
+  const index = projects.findIndex((entry) => entry.slug === slug);
+  const project = projects[index];
   if (!project) notFound();
+  const nextProject = projects[(index + 1) % projects.length];
 
   return (
     <article>
@@ -44,6 +46,12 @@ export default async function ProjectPage({ params }: Props) {
         </div>
         <aside className="case-study-sidebar" aria-label="Architecture overview">
           <RequestFlow caption="System flow" stages={project.architecture.stages} />
+          <nav className="article-outline" aria-label="On this page">
+            <a href="#problem">Problem</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#decisions">Technical decisions</a>
+            <a href="#challenges">Challenges and solutions</a>
+          </nav>
           <section aria-labelledby="technical-focus">
             <h2 id="technical-focus">Technical focus</h2>
             <ul className="tag-list">{project.focus.map((tag) => <li key={tag}>{tag}</li>)}</ul>
@@ -64,6 +72,12 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         </div>
       </div>
+      {nextProject.slug !== project.slug && (
+        <Link className="next-project" href={`/projects/${nextProject.slug}`}>
+          <span><span className="eyebrow">Next case study</span><strong>{nextProject.name}</strong></span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
     </article>
   );
 }

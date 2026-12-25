@@ -1,20 +1,16 @@
+import Link from "next/link";
 import type { FlowStage } from "@/content/projects";
 
-const requestStages: readonly FlowStage[] = [
-  { name: "Request", detail: "Validate input" },
-  { name: "Domain", detail: "Apply rules" },
-  { name: "Data", detail: "Persist state" },
-];
-
 type Props = {
-  caption?: string;
-  stages?: readonly FlowStage[];
+  caption: string;
+  stages: readonly FlowStage[];
+  link?: { href: string; label: string };
 };
 
-export function RequestFlow({ caption = "Request lifecycle", stages = requestStages }: Props) {
+export function RequestFlow({ caption, stages, link }: Props) {
   return (
     <figure className="request-flow">
-      <figcaption><span className="flow-dot" aria-hidden="true" /> {caption}</figcaption>
+      <figcaption><span className="flow-dot" aria-hidden="true" />{caption}</figcaption>
       <ol role="list">
         {stages.map(({ name, detail }) => (
           <li key={name}>
@@ -23,6 +19,11 @@ export function RequestFlow({ caption = "Request lifecycle", stages = requestSta
           </li>
         ))}
       </ol>
+      {link && (
+        <Link className="flow-link" href={link.href}>
+          {link.label} <span aria-hidden="true">↗</span>
+        </Link>
+      )}
     </figure>
   );
 }

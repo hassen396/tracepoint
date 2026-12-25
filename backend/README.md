@@ -33,26 +33,31 @@ CONTACT_API_TOKEN=replace-with-the-backend-contact-token
 
 Restart the Next.js dev server or rebuild the deployed frontend. Visit `/contact` and submit a test message. The form confirms success after the database write. The email link works with or without the form.
 
-## Review messages
+## Set up your owner account
 
-Open a private database session through Docker:
+From `backend/`, run the password setup command in an interactive terminal:
 
 ```sh
-docker compose exec db psql -U tracepoint -d tracepoint
+go run ./cmd/admin-password
 ```
 
-List recent messages, then read a message by ID:
+Enter and confirm a password between 12 and 72 bytes. The command hides your input and prints a ready-to-paste `ADMIN_PASSWORD_HASH='…'` line. Add that line to `backend/.env`, preserving the single quotes so Compose treats the hash literally. Add `ADMIN_USERNAME=smilex` or choose another username using letters, numbers, dots, underscores, or hyphens. Keep the password in your password manager. The frontend uses the same server-only connection settings as the contact form.
 
-```sql
-SELECT id, created_at, name, email
-FROM contact_messages
-ORDER BY created_at DESC
-LIMIT 20;
+Rebuild the local API after configuring the owner:
 
-SELECT message FROM contact_messages WHERE id = '<message-id>';
+```sh
+docker compose up --build -d api
 ```
 
-For a hosted database, use its private console or a PostgreSQL client with a read-only reviewer account. There is no public inbox endpoint. Reply using the sender’s email address.
+If your Docker context is Colima, use `docker --context colima compose up --build -d api`. The API applies the new migrations to your existing database and keeps saved messages. Leave the Compose database volume in place.
+
+Open [the owner dashboard](http://localhost:3000/admin), sign in, and open **Inbox** to review contact messages. Use **Mark read**, **Archive**, and **Restore to inbox** to manage them. Archived messages remain available in **Archived**.
+
+## Moderate Journal comments
+
+Visit an existing published Journal post from the public site and submit a comment. It appears under **Pending comments** in the owner dashboard. Use **Approve** to publish it, or **Reject** to keep it private. **Hide comment** takes an approved comment off the post. Refresh the post to see the latest approved comments. Comments are plain text and require a display name. The public list shows the latest 100 approved comments per post.
+
+Sign-in allows eight attempts per ten-minute window. Sessions expire after 12 hours. Signing out revokes the session when the API is reachable, and changing the configured password hash invalidates previous sessions.
 
 ## API contract and deployment
 
@@ -62,6 +67,9 @@ For a hosted database, use its private console or a PostgreSQL client with a rea
 | `GET /readyz` | PostgreSQL readiness check |
 | `GET /openapi.json` | [OpenAPI definition](internal/httpapi/openapi.json), readable in Swagger UI |
 | `POST /api/v1/contact-messages` | Authenticated contact message ingestion |
+| `POST /api/v1/admin/login`, `DELETE /api/v1/admin/session` | Owner sign-in and sign-out |
+| `/api/v1/admin/messages`, `/api/v1/admin/comments` | Private inbox and moderation |
+| `/api/v1/journal/{slug}/comments` | Read approved comments or submit for review |
 
 The frontend server supplies the bearer token to the ingestion endpoint. The browser never receives it. A client-generated submission UUID makes a retry safe. An identical retry returns the existing outcome, and a reused ID with different fields returns a conflict. The API allows three new messages per sender and 30 across the service in a rolling ten-minute window. Email remains available when the form is busy.
 

@@ -17,7 +17,7 @@ export default async function JournalPage() {
             <li key={post.slug}>
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>
               <div>
-                <h2><Link href={`/journal/${post.slug}`}>{post.title}</Link></h2>
+                <h2><Link href={`/journal/${post.slug}`}>{post.title} <span aria-hidden="true">↗</span></Link></h2>
                 <p>{post.summary}</p>
               </div>
             </li>

@@ -70,7 +70,7 @@ func createContactMessage(store ContactStore, authorization []byte) gin.HandlerF
 			return
 		}
 		var input contact.Message
-		if err := decodeContact(c, &input); err != nil {
+		if err := decodeJSON(c, &input); err != nil {
 			var sizeError *http.MaxBytesError
 			if errors.As(err, &sizeError) {
 				c.JSON(http.StatusRequestEntityTooLarge, gin.H{"error": "request_too_large"})
@@ -105,7 +105,7 @@ func createContactMessage(store ContactStore, authorization []byte) gin.HandlerF
 	}
 }
 
-func decodeContact(c *gin.Context, input *contact.Message) error {
+func decodeJSON(c *gin.Context, input any) error {
 	const maxContactBytes = 64 << 10
 	decoder := json.NewDecoder(http.MaxBytesReader(c.Writer, c.Request.Body, maxContactBytes))
 	decoder.DisallowUnknownFields()

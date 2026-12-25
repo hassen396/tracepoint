@@ -21,6 +21,8 @@ services:
       DATABASE_URL: postgres://tracepoint@db:5432/tracepoint?sslmode=disable
       PGPASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}"
       CONTACT_API_TOKEN: "${CONTACT_API_TOKEN:?Set CONTACT_API_TOKEN in backend/.env}"
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-}"
+      ADMIN_PASSWORD_HASH: "${ADMIN_PASSWORD_HASH:-}"
     ports:
       - "127.0.0.1:${API_PORT:-8080}:8080"
 

@@ -59,7 +59,7 @@ export function ContactForm() {
           </button>
         </fieldset>
       </form>
-      <p className="contact-result" role="status">{result.message}</p>
+      <p className="contact-result" data-result={result.status} role="status">{result.message}</p>
     </section>
   );
 }
