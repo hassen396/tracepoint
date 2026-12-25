@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectGrid } from "@/components/project-grid";
 import { projects } from "@/content/projects";
+import { staticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata = staticPageMetadata("/projects");
 
 export default function ProjectsPage() {
   return (

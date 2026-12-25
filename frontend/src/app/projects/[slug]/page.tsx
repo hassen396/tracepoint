@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { RequestFlow } from "@/components/request-flow";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((entry) => entry.slug === slug);
-  return project ? { title: project.name, description: project.description } : {};
+  if (!project) notFound();
+  return pageMetadata(`/projects/${slug}`, { title: project.name, description: project.description });
 }
 
 export default async function ProjectPage({ params }: Props) {

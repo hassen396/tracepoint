@@ -381,3 +381,60 @@ button { cursor: pointer; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.contact-form {
+  max-width: 35rem;
+  margin-top: 2.5rem;
+}
+
+.contact-form h2 {
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.contact-form p {
+  color: var(--muted);
+}
+
+.contact-form fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.contact-field {
+  display: grid;
+  gap: .35rem;
+}
+
+.contact-field label {
+  font-weight: 620;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  font-weight: 400;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form button {
+  justify-self: start;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.contact-result:not(:empty) {
+  margin-top: .75rem;
+}

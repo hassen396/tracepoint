@@ -2,7 +2,7 @@
 
 **Follow the work.**
 
-Tracepoint is smilex’s engineering portfolio. The frontend runs independently of any API. The site includes backend design case studies, an Engineering Lab preview, and a file-based Markdown Journal.
+Tracepoint is smilex’s engineering portfolio. The frontend runs independently of the optional contact API. The site includes backend design case studies, an Engineering Lab preview, and a file-based Markdown Journal.
 
 ## Run locally
 
@@ -23,6 +23,16 @@ npm run build
 npm start
 ```
 
+## Deploy
+
+Choose a managed Next.js host or a Node.js 22+ host. Use `frontend` as the project root, with `npm ci` to install dependencies and `npm run build` to build. A Node.js host starts the app with `npm start`. The standalone frontend requires no database. To enable the contact form, deploy the [backend](backend/README.md) separately and configure the frontend connection.
+
+Set `SITE_URL` in the production environment before building. Use the final public origin, such as `https://portfolio.example.com`. See [`.env.example`](frontend/.env.example). Keep the setting consistent between build and runtime. Rebuild when changing the domain, publishing a post, or updating page content.
+
+Leave `SITE_URL` blank in local and preview environments. Those builds emit `noindex`, disallow crawling in `/robots.txt`, and serve an empty sitemap. Production URLs use the configured origin for canonicals, link previews, and `/sitemap.xml`. The Experience placeholder carries `noindex` and stays out of the sitemap until it has publication-ready content. Update its `index` setting in `frontend/src/lib/metadata.ts` when publishing that page.
+
+After deploying, open `/robots.txt`, `/sitemap.xml`, and `/social-card.png` on the public domain. Check that the sitemap lists the canonical URLs for the homepage, projects, and published Journal posts and that it contains the final domain.
+
 ## Make changes
 
 | Location | Responsibility |
@@ -34,7 +44,7 @@ npm start
 | `frontend/src/app` | Routes, metadata, theme styles, and favicon |
 | `frontend/src/components` | Shared UI and browser interactions |
 
-The backend is planned alongside the first interactive demonstration. The Experience page can be filled in when the source content is ready.
+The Go backend in [`backend/`](backend/README.md) stores contact messages in PostgreSQL for private review. The Experience page can be filled in when the source content is ready.
 
 ## Write a Journal post
 

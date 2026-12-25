@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 import { formatPostDate, getPublishedPosts } from "@/content/journal";
+import { staticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Journal",
-  description: "Engineering ideas, notes, and lessons from the Tracepoint journal.",
-};
+export const metadata = staticPageMetadata("/journal");
 
 export default async function JournalPage() {
   const posts = await getPublishedPosts();

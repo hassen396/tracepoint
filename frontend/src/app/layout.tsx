@@ -5,14 +5,13 @@ import type { ReactNode } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { brand, githubUrl, profile } from "@/content/profile";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const description = "The engineering portfolio of smilex, covering backend systems, APIs, and technical writing.";
-
 export const metadata: Metadata = {
-  title: { default: `${brand.name} · ${profile.name}`, template: `%s · ${brand.name}` },
-  description,
-  openGraph: { title: `${brand.name} · ${profile.name}`, description, type: "website", siteName: brand.name },
+  metadataBase: siteUrl,
+  applicationName: brand.name,
+  authors: [{ name: profile.name }],
 };
 
 const initializeTheme = `try {

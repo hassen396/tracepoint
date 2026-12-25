@@ -3,6 +3,9 @@ import { ProjectGrid } from "@/components/project-grid";
 import { RequestFlow } from "@/components/request-flow";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
+import { staticPageMetadata } from "@/lib/metadata";
+
+export const metadata = staticPageMetadata("/");
 
 export default function HomePage() {
   return (

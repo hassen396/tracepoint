@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { demonstrations } from "@/content/lab";
+import { staticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Engineering Lab" };
+export const metadata = staticPageMetadata("/lab");
 
 export default function LabPage() {
   return (

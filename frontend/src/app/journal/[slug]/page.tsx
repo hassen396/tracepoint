@@ -5,6 +5,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PageIntro } from "@/components/page-intro";
 import { formatPostDate, getPublishedPosts } from "@/content/journal";
+import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,16 +24,11 @@ async function findPost(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await findPost(params);
-  return {
-    title: post.title,
-    description: post.summary,
-    openGraph: {
-      title: post.title,
-      description: post.summary,
-      type: "article",
-      publishedTime: new Date(post.date).toISOString(),
-    },
-  };
+  return pageMetadata(
+    `/journal/${post.slug}`,
+    { title: post.title, description: post.summary },
+    new Date(post.date).toISOString(),
+  );
 }
 
 export default async function PostPage({ params }: Props) {
