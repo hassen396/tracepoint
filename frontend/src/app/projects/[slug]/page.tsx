@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PageIntro } from "@/components/page-intro";
+import { RequestFlow } from "@/components/request-flow";
+import { projects } from "@/content/projects";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((entry) => entry.slug === slug);
+  return project ? { title: project.name, description: project.description } : {};
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = projects.find((entry) => entry.slug === slug);
+  if (!project) notFound();
+
+  return (
+    <article>
+      <Link href="/projects" className="text-link back-link">← All projects</Link>
+      <p className="eyebrow article-label">{project.category}</p>
+      <PageIntro title={project.name}>{project.description}</PageIntro>
+      <div className="case-study-layout">
+        <div className="article-content">
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problem</h2>
+            <p>{project.problem}</p>
+          </section>
+          <section aria-labelledby="architecture">
+            <h2 id="architecture">Architecture</h2>
+            <p>{project.architecture.description}</p>
+          </section>
+          <section aria-labelledby="decisions">
+            <h2 id="decisions">Technical decisions</h2>
+            {project.decisions.map(({ title, detail }) => (
+              <div key={title}><h3>{title}</h3><p>{detail}</p></div>
+            ))}
+          </section>
+          <section aria-labelledby="challenges">
+            <h2 id="challenges">Challenges and solutions</h2>
+            {project.challenges.map(({ title, detail }) => (
+              <div key={title}><h3>{title}</h3><p>{detail}</p></div>
+            ))}
+          </section>
+        </div>
+        <aside className="case-study-sidebar" aria-label="Architecture overview">
+          <RequestFlow caption="System flow" stages={project.architecture.stages} />
+          <section aria-labelledby="technical-focus">
+            <h2 id="technical-focus">Technical focus</h2>
+            <ul className="tag-list">{project.focus.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          </section>
+        </aside>
+      </div>
+    </article>
+  );
+}
