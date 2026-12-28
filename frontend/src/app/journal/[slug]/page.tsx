@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { PageIntro } from "@/components/page-intro";
-import { formatPostDate, getPublishedPosts } from "@/content/journal";
+import { JournalArticle } from "@/components/journal-article";
+import { getPublishedPosts } from "@/content/journal";
 import { pageMetadata } from "@/lib/metadata";
 import { contactApiConfig } from "@/lib/contact-api";
 import { JournalComments } from "../journal-comments";
@@ -37,22 +34,8 @@ export default async function PostPage({ params }: Props) {
   const post = await findPost(params);
 
   return (
-    <article className="journal-post">
-      <Link href="/journal" className="text-link back-link">← Journal</Link>
-      <p className="article-label"><time dateTime={post.date}>{formatPostDate(post.date)}</time></p>
-      <PageIntro title={post.title}>{post.summary}</PageIntro>
-      <div className="article-content markdown">
-        <Markdown
-          remarkPlugins={[remarkGfm]}
-          skipHtml
-          components={{
-            table: ({ children }) => <div className="table-scroll"><table>{children}</table></div>,
-          }}
-        >
-          {post.body}
-        </Markdown>
-      </div>
+    <JournalArticle post={post} back={{ href: "/journal", label: "Journal" }}>
       {contactApiConfig() && <JournalComments key={post.slug} slug={post.slug} />}
-    </article>
+    </JournalArticle>
   );
 }

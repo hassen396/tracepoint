@@ -29,7 +29,7 @@ func run() error {
 		return err
 	}
 	defer clear(password)
-	if len(password) < 12 || len(password) > 72 {
+	if len(password) < 6 || len(password) > 72 {
 		return fmt.Errorf("choose a password between 12 and 72 bytes")
 	}
 

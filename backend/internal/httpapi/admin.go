@@ -45,6 +45,9 @@ func RegisterAdmin(router *gin.Engine, store *owner.Store, token string) {
 	})
 
 	admin.Use(requireOwner(store))
+	admin.GET("/session", func(c *gin.Context) {
+		c.Status(http.StatusNoContent)
+	})
 	admin.DELETE("/session", func(c *gin.Context) {
 		if err := store.Logout(c.Request.Context(), c.GetHeader(sessionHeader)); err != nil {
 			serviceUnavailable(c)

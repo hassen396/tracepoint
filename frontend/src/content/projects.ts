@@ -25,13 +25,13 @@ export type Project = {
 
 export const featuredProject: Project = {
   slug: "contact-pipeline",
-  name: "Tracepoint contact pipeline",
-  category: "Implemented case study",
-  description: "A real contact workflow with a Go API, durable PostgreSQL storage, and private message review.",
+  name: "Tracepoint",
+  category: "Flagship case study",
+  description: "A developer portfolio with a Go backend for contact messages, moderated Journal comments, and private Markdown draft previews.",
   focus: ["Next.js", "Go", "PostgreSQL"],
-  problem: "The portfolio needs a way to accept a message and confirm that it was actually saved. Visitors also need a clear way to retry after a network error, and the portfolio should still offer email when the form is unavailable.",
+  problem: "Tracepoint needed to accept contact messages, support discussion on Journal posts, and give the owner a private space to review both. A visitor should be able to retry a submission after a network error, and the owner should be able to preview a new post before publishing it.",
   architecture: {
-    description: "A Next.js server action forwards the submitted form fields and a submission ID to a token-protected Gin API. The API applies its own validation, then stores the message through GORM. PostgreSQL holds the inbox and the application reports success after the write is confirmed.",
+    description: "Next.js serves the site and forwards form submissions to a Go API built with Gin. The API validates writes and uses GORM and PostgreSQL for contact messages, comment moderation, and owner sessions. Published posts and draft previews share the same Markdown renderer.",
     stages: [
       { name: "Contact form", detail: "Submit through a server action" },
       { name: "Go API", detail: "Validate and deduplicate" },
@@ -40,12 +40,16 @@ export const featuredProject: Project = {
   },
   decisions: [
     {
-      title: "Keep credentials on the server",
-      detail: "Next.js attaches the shared token on the server. PostgreSQL access is reserved for private review, and the API exposes only message submission and operational endpoints.",
+      title: "Authorize owner actions on the backend",
+      detail: "Next.js attaches its API token on the server. The Go API also checks the owner session for private reads and writes. Draft previews verify the session before reading the requested Markdown file.",
     },
     {
-      title: "Make the form optional",
-      detail: "Enable the form through frontend deployment configuration. The public email link stays available, so the rest of the portfolio can run independently of the API.",
+      title: "Keep Journal posts in Markdown",
+      detail: "Posts are edited as files. Drafts and published posts share rendering, and the public routes select only published entries. Comments are stored separately with a moderation status.",
+    },
+    {
+      title: "Keep the portfolio readable during outages",
+      detail: "The public pages and Markdown posts can render independently of the API. The email link gives visitors another way to reach out when the contact form cannot save a message.",
     },
   ],
   challenges: [

@@ -37,10 +37,11 @@ export const views = [
   { key: "pending", label: "Pending comments" },
   { key: "approved", label: "Published comments" },
   { key: "rejected", label: "Rejected comments" },
+  { key: "drafts", label: "Drafts" },
 ] as const;
 
 export type View = (typeof views)[number]["key"];
-export function isCommentView(view: View) {
+export function isCommentView(view: Exclude<View, "drafts">) {
   return view !== "inbox" && view !== "archive";
 }
 

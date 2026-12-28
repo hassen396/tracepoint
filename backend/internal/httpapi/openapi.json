@@ -269,6 +269,21 @@
       }
     },
     "/api/v1/admin/session": {
+      "get": {
+        "operationId": "verifyOwnerSession",
+        "summary": "Verify an owner session",
+        "security": [
+          {
+            "contactToken": [],
+            "ownerSession": []
+          }
+        ],
+        "responses": {
+          "204": { "description": "The owner session is valid." },
+          "401": { "description": "Authorization required." },
+          "503": { "description": "Service unavailable." }
+        }
+      },
       "delete": {
         "operationId": "logoutOwner",
         "summary": "Revoke an owner session",

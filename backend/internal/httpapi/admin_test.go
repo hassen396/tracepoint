@@ -25,6 +25,7 @@ func TestOwnerRoutesRequireASession(t *testing.T) {
 		{http.MethodPatch, "/api/v1/admin/messages/838d7734-7463-4c75-8fe7-1bdfc8943f32"},
 		{http.MethodGet, "/api/v1/admin/comments"},
 		{http.MethodPatch, "/api/v1/admin/comments/838d7734-7463-4c75-8fe7-1bdfc8943f32"},
+		{http.MethodGet, "/api/v1/admin/session"},
 		{http.MethodDelete, "/api/v1/admin/session"},
 	} {
 		request := httptest.NewRequest(route.method, route.path, strings.NewReader(`{"status":"approved"}`))

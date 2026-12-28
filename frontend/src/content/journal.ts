@@ -1,9 +1,11 @@
+import "server-only";
+
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
 import { parse } from "yaml";
 
-type JournalPost = {
+export type JournalPost = {
   slug: string;
   title: string;
   summary: string;
@@ -43,7 +45,7 @@ function readPost(slug: string, content: string): JournalPost {
   return { slug, title: title.trim(), summary: summary.trim(), date, draft, body };
 }
 
-export const getPublishedPosts = cache(async () => {
+const getJournalPosts = cache(async () => {
   const entries = await readdir(journalDirectory, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return [];
     throw error;
@@ -59,10 +61,16 @@ export const getPublishedPosts = cache(async () => {
     }
   }));
 
-  return posts
-    .filter(({ draft }) => !draft)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 });
+
+export const getPublishedPosts = cache(async () => (
+  (await getJournalPosts()).filter(({ draft }) => !draft)
+));
+
+export const getDraftPosts = cache(async () => (
+  (await getJournalPosts()).filter(({ draft }) => draft)
+));
 
 const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
 

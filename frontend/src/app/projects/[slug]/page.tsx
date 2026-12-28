@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { RequestFlow } from "@/components/request-flow";
-import { projects } from "@/content/projects";
+import { TracepointEvidence } from "@/components/tracepoint-evidence";
+import { featuredProject, projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,6 +27,7 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.findIndex((entry) => entry.slug === slug);
   const project = projects[index];
   if (!project) notFound();
+  const flagship = project.slug === featuredProject.slug;
   const nextProject = projects[(index + 1) % projects.length];
 
   return (
@@ -33,6 +35,12 @@ export default async function ProjectPage({ params }: Props) {
       <Link href="/projects" className="text-link back-link">← All projects</Link>
       <p className="eyebrow article-label">{project.category}</p>
       <PageIntro title={project.name}>{project.description}</PageIntro>
+      {flagship && (
+        <nav className="evidence-jumps" aria-label="Case study highlights">
+          <a className="button button-primary" href="#owner-workflows">See the owner workflows <span aria-hidden="true">↓</span></a>
+          <a className="button button-secondary" href="#retry-test">Read the retry test <span aria-hidden="true">↓</span></a>
+        </nav>
+      )}
       <div className="case-study-layout">
         <div className="article-content">
           <section aria-labelledby="problem">
@@ -72,6 +80,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         </div>
       </div>
+      {flagship && <TracepointEvidence />}
       {nextProject.slug !== project.slug && (
         <Link className="next-project" href={`/projects/${nextProject.slug}`}>
           <span><span className="eyebrow">Next case study</span><strong>{nextProject.name}</strong></span>

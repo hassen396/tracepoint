@@ -27,7 +27,7 @@ export const staticPages: Readonly<Record<StaticPath, PageDetails>> = {
   },
   "/projects": {
     title: "Backend projects",
-    description: "Explore Tracepoint’s working contact pipeline and backend design studies on ledger consistency and webhook delivery.",
+    description: "Explore the Tracepoint flagship case study and backend design studies on ledger consistency and webhook delivery.",
   },
   "/lab": {
     title: "Engineering Lab",

@@ -23,6 +23,16 @@ npm run build
 npm start
 ```
 
+## Preview on a phone
+
+To open the dev site from another device on your LAN, add the exact hostname or IP address you use on that device to `frontend/.env.local` and restart `npm run dev`. Use a comma-separated list if you need more than one address.
+
+```dotenv
+TRACEPOINT_DEV_HOSTS=192.168.1.4
+```
+
+Then visit the address and port shown by the dev server, such as `http://192.168.1.4:3000`.
+
 ## Deploy
 
 Choose a managed Next.js host or a Node.js 22+ host. Use `frontend` as the project root, with `npm ci` to install dependencies and `npm run build` to build. A Node.js host starts the app with `npm start`. The standalone frontend requires no database. To enable the contact form, deploy the [backend](backend/README.md) separately and configure the frontend connection.
@@ -44,7 +54,7 @@ After deploying, open `/robots.txt`, `/sitemap.xml`, and `/social-card.png` on t
 | `frontend/src/app` | Routes, metadata, theme styles, and favicon |
 | `frontend/src/components` | Shared UI and browser interactions |
 
-The Go backend in [`backend/`](backend/README.md) stores contact messages and Journal comments in PostgreSQL. The private owner dashboard at `/admin` provides the inbox and comment moderation. The Experience page can be filled in when the source content is ready.
+The Go backend in [`backend/`](backend/README.md) stores contact messages and Journal comments in PostgreSQL. The private owner dashboard at `/admin` provides the inbox, comment moderation, and private Journal draft previews. The Experience page can be filled in when the source content is ready.
 
 ## Write a Journal post
 
@@ -65,6 +75,6 @@ Describe the question, what you tested, and what you learned.
 
 `title`, `summary`, and `date` are required. Use the publication date in `YYYY-MM-DD` format. The title becomes the page heading, so start body headings at `##`. Posts support standard Markdown and GitHub-flavored tables, task lists, and fenced code blocks. Use Markdown syntax for links and images. To host an image in the project, place it under `frontend/public/journal/` and link to it with an absolute path such as `/journal/my-diagram.png`.
 
-Set `draft: false` to view the post in local development. Before sharing a build, leave `draft: true` on any file you want to keep out of the index and post routes. Drafts still exist in the source tree, so keep private material outside the repository. Published posts are sorted newest first and prerendered by `npm run build`. Rebuild when publishing or updating a post.
+Keep `draft: true` while writing. Sign in at [the local owner dashboard](http://localhost:3000/admin) and open **Drafts** to preview the post. The preview reads the Markdown file, so refresh after saving your edits. The public Journal, homepage, and sitemap list published posts. When the post is ready, set `draft: false` to publish it. Drafts still exist in the source tree, so keep private material outside the repository. Published posts are sorted newest first and prerendered by `npm run build`. Rebuild when publishing or updating a post.
 
 Use [Writing a Tracepoint post](frontend/src/content/journal/writing-a-tracepoint-post.md) as a starting point. You can draft or delete that file when you add your own posts.

@@ -23,3 +23,17 @@
 .owner-actions button { min-height: 2.4rem; padding: .36rem .65rem; }
 .owner-notice { margin-block: .65rem; color: var(--muted); }
 .owner-pagination { justify-content: space-between; margin-top: 1rem; }
+.owner-draft-path { margin-top: .45rem; color: var(--muted); font-size: .78rem; }
+.owner-preview-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .75rem;
+  align-items: baseline;
+  margin-bottom: 1.05rem;
+  padding: .55rem .75rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.owner-preview-notice code { font-size: .8rem; }

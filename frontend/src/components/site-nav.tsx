@@ -2,53 +2,51 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { navigation } from "@/content/navigation";
 
 export function SiteNav() {
   const pathname = usePathname();
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const open = openPath === pathname;
-
-  return (
-    <div
-      className="nav-shell"
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || !open) return;
-        setOpenPath(null);
-        toggle.current?.focus();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const summary = useRef<HTMLElement>(null);
+  const links = navigation.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={pathname === href ? "page" : undefined}
+      data-section-active={pathname.startsWith(href + "/") || undefined}
+      onNavigate={() => {
+        if (menu.current) menu.current.open = false;
       }}
     >
-      <button
-        type="button"
-        ref={toggle}
-        aria-expanded={open}
-        aria-controls="main-navigation"
-        className="menu-toggle"
-        onClick={() => setOpenPath(open ? null : pathname)}
-      >
-        <span className="menu-icon" aria-hidden="true" />
-        {open ? "Close" : "Menu"}
-      </button>
-      <nav
-        id="main-navigation"
-        aria-label="Main navigation"
-        className="site-nav"
-        data-open={open || undefined}
-      >
-        {navigation.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={pathname === href ? "page" : undefined}
-            data-section-active={pathname.startsWith(href + "/") || undefined}
-            onNavigate={() => setOpenPath(null)}
-          >
-            {label}
-          </Link>
-        ))}
+      {label}
+    </Link>
+  ));
+
+  return (
+    <div className="nav-shell">
+      <nav aria-label="Main navigation" className="site-nav site-nav-desktop">
+        {links}
       </nav>
+      <details
+        className="mobile-menu"
+        ref={menu}
+        suppressHydrationWarning
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !menu.current?.open) return;
+          menu.current.open = false;
+          summary.current?.focus();
+        }}
+      >
+        <summary className="menu-toggle" ref={summary}>
+          <span className="menu-icon" aria-hidden="true" />
+          <span className="menu-open-label">Menu</span>
+          <span className="menu-close-label">Close</span>
+        </summary>
+        <nav aria-label="Main navigation" className="site-nav">
+          {links}
+        </nav>
+      </details>
     </div>
   );
 }
